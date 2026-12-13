@@ -1,0 +1,4 @@
+#!/bin/sh
+# Turn it on in a clone with: git config core.hooksPath .githooks
+# The factory's workflows turn it on for every commit an agent makes.
+exec scripts/check.sh
