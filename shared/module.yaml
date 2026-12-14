@@ -2,6 +2,10 @@ product:
   type: kmp/lib
   platforms: [ jvm, android, iosArm64, iosSimulatorArm64, wasmJs ]
 
+aliases:
+  # Platforms that store data with Room on a bundled SQLite. The web build keeps data in memory.
+  - bundledSqlite: [ jvm, iosArm64, iosSimulatorArm64 ]
+
 dependencies:
   - $compose.runtime
   - $compose.foundation
@@ -12,11 +16,25 @@ dependencies:
   - $compose.hotReload.runtimeApi
   - $libs.androidx.lifecycle.viewmodel.compose
   - $libs.androidx.lifecycle.runtime.compose
+  - $libs.room3.runtime
+  - $libs.navigation3.ui
 
 dependencies@android:
   - $compose.uiTooling
 
+dependencies@bundledSqlite:
+  - $libs.sqlite.bundled
+
+test-dependencies:
+  - $libs.kotlinx.coroutines.test
+
 settings:
+  kotlin:
+    # Room's database constructor is an expect object.
+    freeCompilerArgs: [ -Xexpect-actual-classes ]
+    ksp:
+      processors:
+        - $libs.room3.compiler
   compose:
     enabled: true
     resources:

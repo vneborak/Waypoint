@@ -8,6 +8,14 @@ This is a Kotlin Multiplatform project targeting Android, Desktop (JVM), iOS, We
 
 The `kotlin` (macOS/Linux) and `kotlin.bat` (Windows) scripts in the project root are self-bootstrapping wrappers for the Kotlin Toolchain: they download the pinned toolchain version on first use, so no separate installation is required. Build the whole project with `./kotlin build`.
 
+### The app
+
+Waypoint is a to-do app laid out like Apple Reminders, built with Material 3. Tasks live in the Inbox or in one project (list); they can be checked off, edited, given a due date, reordered and moved between lists. Deleting a project asks first and deletes its tasks too.
+
+- Data is stored with Room 3 on Android, desktop (`~/.waypoint/waypoint.db`) and iOS. The web build keeps data in memory for now.
+- Screens are switched with Navigation 3; the back stack lives in [`Navigator`](./shared/src/navigation/Navigator.kt).
+- Behaviour sits in [`TodoViewModel`](./shared/src/todo/TodoViewModel.kt) and [`TodoRepository`](./shared/src/todo/TodoRepository.kt), tested in [shared/test](./shared/test).
+
 ### Running
 
 Use the run configurations provided by the run widget in your IDE's toolbar. You can also run each module from the command line:
