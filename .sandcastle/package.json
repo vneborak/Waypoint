@@ -4,13 +4,15 @@
   "description": "Node tooling for the software factory's agents only. It lives here, not at the repo root, so the Kotlin toolchain's own pnpm installs (Playwright for the Wasm tests) never see it. The app is built with ./kotlin.",
   "type": "module",
   "scripts": {
-    "typecheck": "tsc -p agent-workflows"
+    "typecheck": "tsc -p agent-workflows",
+    "test": "vitest run --root agent-workflows"
   },
   "devDependencies": {
     "@ai-hero/sandcastle": "^0.12.0",
     "@types/node": "^22",
     "tsx": "^4.23.13",
     "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
     "zod": "^3.25.36"
   },
   "allowScripts": {

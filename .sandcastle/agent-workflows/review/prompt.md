@@ -19,23 +19,35 @@ Review on two axes.
 - **Spec.** Does the change do what the ticket asked, all of it and only it?
   Check every "Done when" line against the diff.
 
-Leave the human reviewer as little as possible. Fix every finding you can on
-`{{BRANCH}}`, and commit each fix through the pre-commit hook (it runs
-`scripts/check.sh`; no `--no-verify`). The workflow pushes your commits.
-Leave `.github/` and `.sandcastle/` untouched.
+## Fix everything a person does not have to decide
 
-Every finding you leave unfixed becomes an inline comment on its file and
-line. You will be asked for them as structured output.
+The human reviewer gets **decisions** only: product behaviour the ticket
+leaves open, or a trade-off between two documented rules. Everything else you
+fix on `{{BRANCH}}`, however large: moving logic out of a composable into
+`shared/src/`, writing the tests a function lacks, extracting a shared
+component, splitting an `expect`/`actual` pair out of common code. A fix is
+done when `scripts/check.sh` passes and the pre-commit hook accepts its
+commit (no `--no-verify`). Commit each fix on its own. The workflow pushes
+your commits. Leave `.github/` and `.sandcastle/` untouched.
+
+Every finding you leave becomes an inline comment on the first line it
+concerns, one comment per finding. You will be asked for them as structured
+output. Its body says what decision it needs.
+
+## The verdict
 
 Write your verdict on the branch, after your fixes, to /tmp/review-verdict.md:
 
     ## Standards: PASS | CHANGES REQUESTED
-    One line of reasoning, then the findings, worst first: each one fixed
-    (its commit) or left (its file and line), citing the rule it breaks.
+    One line of reasoning, then each finding you fixed, worst first: its
+    commit, citing the rule it breaks.
 
     ## Spec: PASS | CHANGES REQUESTED
-    One line of reasoning, then the findings, fixed or left.
+    One line of reasoning, then each finding you fixed.
 
     ## Rules this review wanted and could not find
     Anything you wanted to fail the change for that no written standard
     covers. These are candidates for CODING_STANDARDS.md.
+
+The workflow adds the findings you left to each section, from your structured
+output. They appear there once, not in your text.

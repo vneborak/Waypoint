@@ -12,9 +12,17 @@ Waypoint is a Kotlin Multiplatform app (Android, desktop JVM, iOS, web via Kotli
 
 3. DUPLICATES. Confirm a group from the code, not the wording. An issue that is the same bug, root cause or request as an older one gets `duplicate_of` set to the OLDEST (lowest number), which survives. Issues that need separate changes are related, not duplicates: both survive.
 
-4. COMMENT. Write one Markdown `comment` per issue.
+4. VERDICT. Give each issue one `tag`. The workflow branches on it.
+   - `easy-call`: the right change is clear, nobody would disagree with any decision in it, and you would be happy for the pull request to land without you. It goes straight to the implementer.
+   - `needs-a-human`: somebody has to decide something first (a dependency, a name, a policy, a trade), or the issue's claims did not hold up.
+   - `blocked`: waiting on something outside this repository, or on information only the reporter has.
+
+   A one-way door takes `needs-a-human` or `blocked`. So does work the factory's Linux runners cannot build, such as anything that has to change `src@ios`. If you are weighing it up, that weighing is the answer: it is not an easy call.
+
+5. COMMENT. Write one Markdown `comment` per issue.
    - A duplicate's comment is ONE line: why it is the same issue. The workflow adds "Closed as duplicate of #N." under it.
    - A survivor's comment is skimmable, about 20 lines: short paragraphs and bullets, no preamble.
+     - the tag, and one line on why;
      - whether the issue's claims hold up against the code, with evidence.
      - the blast radius, in prose: the 2–3 places that matter (common code in `shared/src/`, platform code in `src@<platform>`, the app modules, `module.yaml` or dependency changes). A dependency or build-config change goes first, and loudly;
      - which platforms it touches, and whether any of them is iOS, which the factory's Linux runners cannot build;

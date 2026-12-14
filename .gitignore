@@ -9,4 +9,4 @@ captures
 !**/module.xcodeproj/project.xcworkspace/
 **/xcshareddata/WorkspaceSettings.xcsettings
 xcuserdata
-.sandcastle/node_modules/
+.sandcastle/**/node_modules/
