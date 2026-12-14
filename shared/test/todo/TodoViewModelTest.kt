@@ -174,4 +174,39 @@ class TodoViewModelTest {
         viewModel.saveTask(task.copy(dueEpochDay = null))
         assertNull(repository.task(task.id).first()!!.dueEpochDay)
     }
+
+    @Test
+    fun `the editor's text is saved on top of fields changed meanwhile`() = runTest {
+        viewModel.addTask(TaskListId.Inbox, "Taxes")
+        val task = repository.tasks(TaskListId.Inbox).first().single()
+        viewModel.saveTask(task.copy(dueEpochDay = 20_801, isCompleted = true))
+
+        viewModel.saveTaskText(task.id, " File taxes ", "Before April")
+
+        assertEquals(
+            task.copy(title = "File taxes", notes = "Before April", dueEpochDay = 20_801, isCompleted = true),
+            repository.task(task.id).first(),
+        )
+    }
+
+    @Test
+    fun `a blank title in the editor keeps the old title but saves the notes`() = runTest {
+        viewModel.addTask(TaskListId.Inbox, "Taxes")
+        val task = repository.tasks(TaskListId.Inbox).first().single()
+
+        viewModel.saveTaskText(task.id, "  ", "Receipts in the drawer")
+
+        assertEquals(task.copy(notes = "Receipts in the drawer"), repository.task(task.id).first())
+    }
+
+    @Test
+    fun `the editor's text is not saved for a deleted task`() = runTest {
+        viewModel.addTask(TaskListId.Inbox, "Taxes")
+        val task = repository.tasks(TaskListId.Inbox).first().single()
+        viewModel.deleteTask(task)
+
+        viewModel.saveTaskText(task.id, "File taxes", "")
+
+        assertEquals(emptyList(), repository.tasks(TaskListId.Inbox).first())
+    }
 }

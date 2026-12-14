@@ -132,6 +132,19 @@ class TodoViewModel(private val repository: TodoRepository) : ViewModel() {
         return true
     }
 
+    /**
+     * Saves the title and notes typed in the task editor on top of the stored task, so fields
+     * saved meanwhile (completion, due date) are kept. A blank title keeps the stored title; the
+     * notes are saved anyway. Does nothing when the task is gone or nothing changed.
+     */
+    fun saveTaskText(taskId: Long, title: String, notes: String) {
+        viewModelScope.launch {
+            val stored = repository.task(taskId).first() ?: return@launch
+            val edited = stored.copy(title = title.trim().ifEmpty { stored.title }, notes = notes)
+            if (edited != stored) repository.updateTask(edited)
+        }
+    }
+
     fun moveTask(task: Task, to: TaskListId) {
         viewModelScope.launch { repository.moveTask(task.id, to) }
     }

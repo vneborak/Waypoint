@@ -69,15 +69,13 @@ private fun TaskEditor(viewModel: TodoViewModel, state: TaskDetailState, onDone:
     var deleted by remember { mutableStateOf(false) }
     var pickingDate by remember { mutableStateOf(false) }
 
-    // Save the text fields on top of the latest stored task, so fields saved meanwhile are kept.
-    val latestTask by rememberUpdatedState(task)
+    // Save the text fields when the editor closes.
     val latestTitle by rememberUpdatedState(title)
     val latestNotes by rememberUpdatedState(notes)
     val latestDeleted by rememberUpdatedState(deleted)
     DisposableEffect(task.id) {
         onDispose {
-            val edited = latestTask.copy(title = latestTitle, notes = latestNotes)
-            if (!latestDeleted && edited != latestTask) viewModel.saveTask(edited)
+            if (!latestDeleted) viewModel.saveTaskText(task.id, latestTitle, latestNotes)
         }
     }
 
@@ -98,7 +96,7 @@ private fun TaskEditor(viewModel: TodoViewModel, state: TaskDetailState, onDone:
                 onValueChange = { title = it },
                 label = { Text("Title") },
                 isError = title.isBlank(),
-                supportingText = { if (title.isBlank()) Text("A blank title is not saved") },
+                supportingText = { if (title.isBlank()) Text("A blank title is not saved; the old title is kept") },
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
